@@ -1,0 +1,8 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_mcp_client"
+        android:title="MCP Client"
+        android:icon="@drawable/ic_mtrl_settings"
+        app:showAsAction="never" />
+</menu>

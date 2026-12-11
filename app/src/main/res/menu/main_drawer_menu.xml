@@ -24,11 +24,6 @@
         android:id="@+id/app_settings"
         android:icon="@drawable/ic_mtrl_settings"
         android:title="@string/common_word_settings" />
-    <item
-        android:id="@+id/mcp_server"
-        android:icon="@drawable/ic_mtrl_settings_input"
-        android:title="@string/mcp_server_title" />
-
     <item android:title="@string/common_word_apps">
         <menu>
             <item

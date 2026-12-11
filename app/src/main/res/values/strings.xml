@@ -951,5 +951,4 @@ ACTION_VIEW
     <string name="property_enabled">Enabled</string>
     <string name="property_image">Image</string>
     <string name="property_custom_view_listview">Custom view</string>
-    <string name="mcp_server_title">MCP Server</string>
 </resources>

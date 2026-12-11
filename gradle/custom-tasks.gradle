@@ -16,7 +16,10 @@ tasks.register('createMockGoogleServices') {
         if (rootMockFile.exists() && rootMockFile.length() == 0) {
             rootMockFile.delete()
         }
-        def mockContent = """{
+        def mockFile = file("src/debug/google-services.json")
+        if (!mockFile.exists()) {
+            mockFile.parentFile.mkdirs()
+            def mockContent = """{
   "project_info": {
     "project_number": "123456789000",
     "firebase_url": "https://mock-project-default-rtdb.firebaseio.com",
@@ -46,12 +49,7 @@ tasks.register('createMockGoogleServices') {
   ],
   "configuration_version": "1"
 }"""
-        ["debug", "release"].each { buildType ->
-            def mockFile = file("src/${buildType}/google-services.json")
-            if (!mockFile.exists()) {
-                mockFile.parentFile.mkdirs()
-                mockFile.text = mockContent
-            }
+            mockFile.text = mockContent
         }
     }
 }

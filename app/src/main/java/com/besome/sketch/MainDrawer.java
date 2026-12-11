@@ -28,7 +28,6 @@ import mod.hilal.saif.activities.tools.AppSettings;
 import pro.sketchware.R;
 import pro.sketchware.activities.about.AboutActivity;
 import pro.sketchware.activities.main.activities.MainActivity;
-import pro.sketchware.mcp.McpServerActivity;
 import pro.sketchware.utility.UI;
 
 public class MainDrawer extends NavigationView {
@@ -107,10 +106,6 @@ public class MainDrawer extends NavigationView {
             }
         } else if (id == R.id.app_settings) {
             Intent intent = new Intent(activity, AppSettings.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            activity.startActivity(intent);
-        } else if (id == R.id.mcp_server) {
-            Intent intent = new Intent(activity, McpServerActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
             activity.startActivity(intent);
         } else if (id == R.id.create_release_keystore) {

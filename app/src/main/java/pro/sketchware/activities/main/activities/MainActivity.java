@@ -51,6 +51,7 @@ import pro.sketchware.activities.main.fragments.projects.ProjectsFragment;
 import pro.sketchware.activities.main.fragments.projects_store.ProjectsStoreFragment;
 import pro.sketchware.databinding.MainBinding;
 import pro.sketchware.lib.base.BottomSheetDialogView;
+import pro.sketchware.mcp.McpClientActivity;
 import pro.sketchware.utility.DataResetter;
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.utility.SketchwareUtil;
@@ -354,7 +355,17 @@ public class MainActivity extends BasePermissionAppCompatActivity {
     }
 
     @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        getMenuInflater().inflate(R.menu.mcp_menu, menu);
+        return true;
+    }
+
+    @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_mcp_client) {
+            startActivity(new Intent(this, McpClientActivity.class));
+            return true;
+        }
         if (drawerToggle.onOptionsItemSelected(item)) {
             return true;
         } else {

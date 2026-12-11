@@ -13,9 +13,9 @@
         tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
 
     <application
@@ -29,13 +29,6 @@
         android:theme="@style/Theme.SketchwarePro"
         android:usesCleartextTraffic="true"
         tools:targetApi="p">
-        <activity
-            android:name="pro.sketchware.mcp.McpServerActivity"
-            android:exported="false"
-            android:label="MCP Server" />
-        <service
-            android:name="pro.sketchware.mcp.McpServerService"
-            android:exported="false" />
         <activity
             android:name="pro.sketchware.activities.debug.RemoteDebugActivity"
             android:exported="false"
@@ -100,6 +93,11 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard"
             android:windowSoftInputMode="stateAlwaysHidden"
             android:theme="@style/Theme.SketchwarePro.SmallToolbar" />
+        <activity
+            android:name="pro.sketchware.mcp.McpClientActivity"
+            android:exported="false"
+            android:label="MCP Client"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="pro.sketchware.activities.main.activities.MainActivity"
             android:configChanges="orientation|screenSize"
@@ -307,6 +305,13 @@
         <meta-data
             android:name="firebase_crashlytics_collection_enabled"
             android:value="true" />
+
+        <service
+            android:name="pro.sketchware.mcp.McpRuntimeService"
+            android:exported="false" />
+        <receiver
+            android:name="pro.sketchware.mcp.McpStopReceiver"
+            android:exported="false" />
 
         <service
             android:name="pro.sketchware.firebase.FirebaseMessagingServiceImpl"
