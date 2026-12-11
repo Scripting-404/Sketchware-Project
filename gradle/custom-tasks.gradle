@@ -59,6 +59,19 @@ tasks.register('createMockGoogleServices') {
 preBuild.dependsOn createMockGoogleServices
 
 /**
+ * Without a real google-services.json the Crashlytics mapping upload is rejected by Firebase (HTTP 400),
+ * so skip that upload task unless a real GOOGLE_SERVICES_JSON was provided.
+ */
+def realGoogleServices = System.getenv("GOOGLE_SERVICES_JSON")
+if (realGoogleServices == null || realGoogleServices.trim().isEmpty()) {
+    tasks.configureEach { task ->
+        if (task.name.startsWith("uploadCrashlyticsMappingFile")) {
+            task.enabled = false
+        }
+    }
+}
+
+/**
  * Strips embedded .dex entries from bundletool.jar to prevent R8 bytecode collision errors.
  */
 @SuppressWarnings('GrMethodMayBeStatic')
