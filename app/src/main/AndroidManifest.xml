@@ -94,6 +94,19 @@
             android:windowSoftInputMode="stateAlwaysHidden"
             android:theme="@style/Theme.SketchwarePro.SmallToolbar" />
         <activity
+            android:name="pro.sketchware.mcp.McpRelayActivity"
+            android:exported="false"
+            android:label="MCP Cloud relay"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="pro.sketchware.mcp.McpWorkerCodeActivity"
+            android:exported="false"
+            android:label="MCP Worker code"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name="pro.sketchware.mcp.McpClientActivity"
             android:exported="false"
             android:label="MCP Client"
@@ -312,6 +325,12 @@
             android:exported="false" />
         <receiver
             android:name="pro.sketchware.mcp.McpStopReceiver"
+            android:exported="false" />
+        <service
+            android:name="pro.sketchware.mcp.McpRelayService"
+            android:exported="false" />
+        <receiver
+            android:name="pro.sketchware.mcp.McpApprovalReceiver"
             android:exported="false" />
 
         <service

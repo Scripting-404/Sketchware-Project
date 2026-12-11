@@ -51,6 +51,9 @@ public final class McpClientActivity extends AppCompatActivity {
         LinearLayout content = new LinearLayout(this); content.setOrientation(LinearLayout.VERTICAL); content.setPadding(0, dp(8), 0, dp(24));
         scroll.addView(content); root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
+        Button relay = button("OPEN CLOUD RELAY (CLOUDFLARE WORKER)"); content.addView(relay);
+        relay.setOnClickListener(v -> startActivity(new android.content.Intent(this, McpRelayActivity.class)));
+
         addLabel(content, "SERVER CONNECTION");
         endpointInput = edit(content, "https://server.example.com/mcp", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         tokenInput = edit(content, "Bearer token (opsional)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
