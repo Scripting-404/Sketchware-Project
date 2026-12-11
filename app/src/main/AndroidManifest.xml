@@ -97,6 +97,7 @@
             android:name="pro.sketchware.mcp.McpClientActivity"
             android:exported="false"
             android:label="MCP Client"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="pro.sketchware.activities.main.activities.MainActivity"

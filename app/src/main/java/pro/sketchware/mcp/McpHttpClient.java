@@ -16,7 +16,7 @@ import okhttp3.ResponseBody;
 
 /** MCP JSON-RPC client using the Streamable HTTP transport (with SSE response parsing). */
 public final class McpHttpClient {
-    private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
+    private static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
     private static final String PROTOCOL_VERSION = "2025-03-26";
     private final OkHttpClient http;
     private final String endpoint;
@@ -111,7 +111,7 @@ public final class McpHttpClient {
     }
 
     private JsonObject post(JsonObject payload) throws IOException {
-        RequestBody body = RequestBody.create(JSON, payload.toString());
+        RequestBody body = RequestBody.create(payload.toString(), JSON);
         Request.Builder builder = new Request.Builder().url(endpoint).post(body)
                 .header("Accept", "application/json, text/event-stream")
                 .header("Content-Type", "application/json");

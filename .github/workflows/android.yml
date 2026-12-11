@@ -61,7 +61,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          lfs: true
+          lfs: false
+
+      - name: Restore LFS assets from upstream
+        run: python3 ./.github/workflows/restore_lfs_assets.py
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
