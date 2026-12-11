@@ -70,3 +70,6 @@ release/
 # Agent & skill configs
 .agents/
 skills-lock.json
+
+# Allow the shared test signing key used by the build
+!testkey.keystore
