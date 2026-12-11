@@ -3,7 +3,7 @@ import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
 /**
- * Creates a mock google-services.json if GOOGLE_SERVICES_JSON environment variable is absent.
+ * Creates a mock google-services.json (debug and release) if GOOGLE_SERVICES_JSON environment variable is absent.
  */
 tasks.register('createMockGoogleServices') {
     doLast {
@@ -16,7 +16,8 @@ tasks.register('createMockGoogleServices') {
         if (rootMockFile.exists() && rootMockFile.length() == 0) {
             rootMockFile.delete()
         }
-        def mockFile = file("src/debug/google-services.json")
+        ["debug", "release"].each { variantName ->
+        def mockFile = file("src/${variantName}/google-services.json")
         if (!mockFile.exists()) {
             mockFile.parentFile.mkdirs()
             def mockContent = """{
@@ -50,6 +51,7 @@ tasks.register('createMockGoogleServices') {
   "configuration_version": "1"
 }"""
             mockFile.text = mockContent
+        }
         }
     }
 }
