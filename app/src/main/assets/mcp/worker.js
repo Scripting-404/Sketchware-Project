@@ -7,7 +7,7 @@
 //
 // Requirements: a Durable Object binding named HUB -> class Hub (see wrangler.toml).
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const SERVER_NAME = "sketchware-pro-relay";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const ACCESS_TTL = 30 * 24 * 3600;
@@ -104,7 +104,54 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { project_id: PROJECT_ID, path: { type: "string", description: "Absolute .apk path under /storage/emulated/0 (alternative to project_id)." } } },
     annotations: { readOnlyHint: false, destructiveHint: false },
   },
+  ...fullControlTools(),
 ];
+
+// ---------- full-control tools (v1.1) ----------
+function fullControlTools() {
+  const S = (description) => ({ type: "string", description });
+  const B = (description) => ({ type: "boolean", description });
+  const SECTION = S("One of: view, logic, library, resource, file (encrypted by the app, shown here as decrypted text), permission, project_config, proguard, proguard_fm, stringfog, local_library, import, broadcast, service, java, proguard-rules.pro.");
+  const def = (name, title, description, properties, required, readOnly, destructive) => ({
+    name, title, description,
+    inputSchema: { type: "object", properties: Object.assign({ project_id: PROJECT_ID }, properties), required: ["project_id"].concat(required || []) },
+    annotations: readOnly ? { readOnlyHint: true } : { readOnlyHint: false, destructiveHint: !!destructive },
+  });
+  const noProject = (name, title, description, properties, required, readOnly) => ({
+    name, title, description,
+    inputSchema: { type: "object", properties, required: required || [] },
+    annotations: readOnly ? { readOnlyHint: true } : { readOnlyHint: false, destructiveHint: false },
+  });
+  return [
+    def("read_project_data", "Read project data", "Reads a project section as text. 'view' = layouts and widgets, 'logic' = variables, lists, more blocks, components, events and the block code of every event. Encrypted sections are decrypted for you; they are '@header' lines followed by one JSON object per line. Read first, then change as little as possible.", { section: SECTION }, ["section"], true),
+    def("write_project_data", "Write project data", "Replaces a whole project section (a backup is kept; every line is validated). For view/logic/library/resource/file the project editor must be closed (close_project_editor). Send the COMPLETE new content, not a patch. Needs approval on the device unless Full Control is on.", { section: SECTION, content: S("Complete new text of the section.") }, ["section", "content"]),
+    def("list_project_backups", "List backups", "Lists backups the relay kept before writing project data.", { section: S("Optional section name to filter.") }, [], true),
+    def("restore_project_data", "Restore backup", "Restores a backup made by write_project_data. Needs approval.", { section: SECTION, backup: S("Backup file name from list_project_backups.") }, ["section", "backup"]),
+    def("close_project_editor", "Close project editor", "Closes the Sketchware project editor if it is open (save=true keeps unsaved work). Required before writing view/logic/library/resource data.", { save: B("Default true.") }, []),
+    def("open_in_app", "Show in app", "Takes the person to a screen of the app: view (designer), events (block editor tab), components, build, code (give path), permission, library, image, sound, font, assets, java, resource, compile_log, logcat. Also posts a tappable notification. Call this after changes so the user can watch them.", { target: S("view | events | components | build | code | permission | library | image | sound | font | assets | java | resource | compile_log | logcat"), path: S("For target=code: file path relative to the project data folder.") }, ["target"]),
+    def("get_permissions", "Get permissions", "Lists the Android permissions enabled for the project.", {}, [], true),
+    def("set_permissions", "Set permissions", "Adds and/or removes permissions, e.g. add [\"android.permission.INTERNET\"]. Needs approval.", { add: { type: "array", items: { type: "string" } }, remove: { type: "array", items: { type: "string" } } }, []),
+    def("get_libraries", "Get libraries", "Shows which built-in libraries (compat, firebase, admob, google_map) are enabled.", {}, [], true),
+    def("set_library", "Set library", "Enables or disables a built-in library; optionally sets app_id (AdMob/Maps) or data (e.g. google-services.json text for firebase). Needs approval.", { library: S("compat | firebase | admob | google_map"), enabled: B("true to enable."), app_id: S("Optional."), data: S("Optional.") }, ["library"]),
+    noProject("list_local_libraries", "List local libraries", "Lists the local libraries installed in the app's library folder.", {}, [], true),
+    def("list_resources", "List resources", "Lists the project's images, sounds and fonts.", {}, [], true),
+    def("add_resource", "Add image or sound", "Adds (or replaces) an image or sound in the project. Image: any PNG/JPG/WebP, stored as PNG. Sound: mp3, ogg, wav, m4a, aac or flac. Needs approval; close the editor first.", { kind: S("image | sound"), name: S("Lowercase resource name: a-z, 0-9, underscore."), data_base64: S("File content, base64."), extension: S("Sound only, default mp3.") }, ["kind", "name", "data_base64"]),
+    def("write_binary_file", "Write binary file", "Writes a binary file under files/ (for example files/assets/logo.png). Needs approval.", { path: REL_PATH, data_base64: S("File content, base64.") }, ["path", "data_base64"]),
+    def("set_app_icon", "Set app icon", "Sets the project's launcher icon from an image. Needs approval.", { data_base64: S("PNG/JPG/WebP content, base64.") }, ["data_base64"]),
+    def("update_project_info", "Update project info", "Changes app name, package name, version code or version name. Needs approval.", { app_name: S("Display name."), package_name: S("e.g. com.my.app"), version_code: S("Positive integer."), version_name: S("e.g. 1.0") }, []),
+    def("get_project_settings", "Get project settings", "Returns min_sdk, target_sdk, app_class, bridgeless themes, view binding, old methods and XML command settings.", {}, [], true),
+    def("set_project_setting", "Set project setting", "Sets one project setting: min_sdk, target_sdk, app_class, enable_bridgeless_themes, enable_viewbinding, disable_old_methods or xml_command. Needs approval.", { key: S("Setting key."), value: S("Value; booleans are 'true' or 'false'.") }, ["key", "value"]),
+    def("get_security_config", "Get code protection", "Returns the shrinking/obfuscation (ProGuard or R8) config, StringFog state and custom keep rules.", {}, [], true),
+    def("set_security_config", "Set code protection", "Changes code protection: proguard_enabled, r8, shrink, obfuscate, optimize, debug, stringfog_enabled (string encryption), and custom_rules (ProGuard/R8 rules text; custom_rules_mode append|replace). Takes effect on the next build. Needs approval.", { proguard_enabled: B(), r8: B(), shrink: B(), obfuscate: B(), optimize: B(), debug: B(), stringfog_enabled: B(), custom_rules: S("Rules text."), custom_rules_mode: S("append (default) or replace.") }, []),
+    noProject("read_system_data", "Read global data", "Reads global custom definitions: block (custom blocks), palette (block selector menus), component (custom components) or custom_colors.", { name: S("block | palette | component | custom_colors") }, ["name"], true),
+    noProject("write_system_data", "Write global data", "Replaces block, palette, component or custom_colors JSON (validated, backup kept). Send the complete JSON. Needs approval.", { name: S("block | palette | component | custom_colors"), content: S("Complete JSON text.") }, ["name", "content"]),
+    def("build_project", "Build and run", "Builds the project with the app's own pipeline (includes StringFog and ProGuard/R8) by opening the editor and pressing Run. Returns immediately; poll get_build_status. On success Android asks the person to confirm the install. Needs approval.", {}, []),
+    noProject("get_build_status", "Build status", "State (idle, starting, running, success, failed, canceled), current step out of 20, and on failure the compile log tail.", {}, [], true),
+    noProject("cancel_build", "Cancel build", "Cancels the running build.", {}, []),
+    def("get_compile_log", "Compile log", "Returns the last compile error log of the project.", { max_chars: { type: "integer", description: "Default 20000, max 100000." } }, [], true),
+    noProject("get_logcat", "Read app logs", "Reads debug log lines broadcast by apps built with Sketchware while the relay is connected. Use after_seq to read only new lines.", { after_seq: S("Last seq already seen, default 0."), limit: { type: "integer", description: "Default 200, max 1000." }, package: S("Filter by app package."), contains: S("Filter by text."), clear: B("Clear the buffer first.") }, [], true),
+  ];
+}
 
 export default {
   async fetch(request, env) {

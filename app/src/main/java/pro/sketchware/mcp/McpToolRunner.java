@@ -39,11 +39,11 @@ final class McpToolRunner {
     private static final int MAX_LIST_ENTRIES = 500;
     private static final Object PROJECT_LOCK = new Object();
 
-    private static final class ToolError extends Exception {
+    static final class ToolError extends Exception {
         ToolError(String message) { super(message); }
     }
 
-    private static final class Denied extends Exception {
+    static final class Denied extends Exception {
         Denied(String message) { super(message); }
     }
 
@@ -52,6 +52,7 @@ final class McpToolRunner {
     /** Returns {ok:true,data:...} or {ok:false,error:...[,denied:true]}. Never throws. */
     static JsonObject run(Context context, String tool, JsonObject args) {
         try {
+            try { McpFocus.forTool(context, tool, args); } catch (Throwable ignored) { }
             switch (tool) {
                 case "list_projects": return ok(listProjects(args));
                 case "get_project": return ok(getProject(args));
@@ -62,6 +63,33 @@ final class McpToolRunner {
                 case "write_file": return ok(writeFile(context, args));
                 case "delete_file": return ok(deleteFile(context, args));
                 case "install_apk": return ok(installApk(context, args));
+                case "read_project_data": return ok(McpProjectData.readData(args));
+                case "write_project_data": return ok(McpProjectData.writeData(context, args));
+                case "list_project_backups": return ok(McpProjectData.listBackups(args));
+                case "restore_project_data": return ok(McpProjectData.restore(context, args));
+                case "close_project_editor": return ok(McpProjectData.closeEditor(args));
+                case "open_in_app": return ok(McpProjectData.openInApp(context, args));
+                case "get_permissions": return ok(McpProjectData.getPermissions(args));
+                case "set_permissions": return ok(McpProjectData.setPermissions(context, args));
+                case "get_libraries": return ok(McpProjectData.getLibraries(args));
+                case "set_library": return ok(McpProjectData.setLibrary(context, args));
+                case "list_local_libraries": return ok(McpProjectData.listLocalLibraries());
+                case "list_resources": return ok(McpProjectData.listResources(args));
+                case "add_resource": return ok(McpProjectData.addResource(context, args));
+                case "set_app_icon": return ok(McpProjectData.setAppIcon(context, args));
+                case "update_project_info": return ok(McpProjectData.updateInfo(context, args));
+                case "get_project_settings": return ok(McpProjectData.getSettings(args));
+                case "set_project_setting": return ok(McpProjectData.setSetting(context, args));
+                case "get_security_config": return ok(McpProjectData.getSecurity(args));
+                case "set_security_config": return ok(McpProjectData.setSecurity(context, args));
+                case "read_system_data": return ok(McpProjectData.readSystem(args));
+                case "write_system_data": return ok(McpProjectData.writeSystem(context, args));
+                case "write_binary_file": return ok(McpProjectData.writeBinary(context, args));
+                case "build_project": return ok(buildProject(context, args));
+                case "get_build_status": return ok(McpBuildBridge.status());
+                case "cancel_build": return ok(McpBuildBridge.cancelBuild());
+                case "get_compile_log": return ok(compileLog(args));
+                case "get_logcat": return ok(logcat(args));
                 default: return fail("Unknown tool: " + tool, false);
             }
         } catch (ToolError e) {
@@ -90,37 +118,37 @@ final class McpToolRunner {
 
     // ---------------------------------------------------------------- arguments
 
-    private static String str(JsonObject args, String key, String fallback) {
+    static String str(JsonObject args, String key, String fallback) {
         JsonElement e = args.get(key);
         if (e == null || e.isJsonNull() || !e.isJsonPrimitive()) return fallback;
         return e.getAsString();
     }
 
-    private static String required(JsonObject args, String key) throws ToolError {
+    static String required(JsonObject args, String key) throws ToolError {
         String v = str(args, key, null);
         if (v == null) throw new ToolError("Missing required argument: " + key);
         return v;
     }
 
-    private static int intArg(JsonObject args, String key, int fallback) {
+    static int intArg(JsonObject args, String key, int fallback) {
         JsonElement e = args.get(key);
         if (e == null || e.isJsonNull() || !e.isJsonPrimitive()) return fallback;
         try { return e.getAsInt(); } catch (Exception ex) { return fallback; }
     }
 
-    private static String projectId(JsonObject args) throws ToolError {
+    static String projectId(JsonObject args) throws ToolError {
         String id = required(args, "project_id").trim();
         if (!PROJECT_ID.matcher(id).matches()) throw new ToolError("Invalid project_id: " + id);
         return id;
     }
 
-    private static HashMap<String, Object> requireProject(String id) throws ToolError {
+    static HashMap<String, Object> requireProject(String id) throws ToolError {
         HashMap<String, Object> meta = lC.b(id);
         if (meta == null) throw new ToolError("Project not found: " + id);
         return meta;
     }
 
-    private static String describe(HashMap<String, Object> meta) {
+    static String describe(HashMap<String, Object> meta) {
         return MapUtils.c(meta, "my_ws_name") + " (" + MapUtils.c(meta, "sc_id") + ")";
     }
 
@@ -254,7 +282,7 @@ final class McpToolRunner {
 
     private static File base(String id) { return new File(wq.b(id)); }
 
-    private static File resolve(String id, String rel) throws ToolError {
+    static File resolve(String id, String rel) throws ToolError {
         try {
             File base = base(id).getCanonicalFile();
             File target = new File(base, rel == null ? "" : rel).getCanonicalFile();
@@ -267,7 +295,7 @@ final class McpToolRunner {
         }
     }
 
-    private static String relative(String id, File f) throws ToolError {
+    static String relative(String id, File f) throws ToolError {
         try {
             String basePath = base(id).getCanonicalPath();
             String p = f.getCanonicalPath();
@@ -277,7 +305,7 @@ final class McpToolRunner {
         }
     }
 
-    private static String cleanRel(String raw) {
+    static String cleanRel(String raw) {
         String s = raw == null ? "" : raw.trim().replace('\\', '/');
         while (s.startsWith("/")) s = s.substring(1);
         return s;
@@ -404,6 +432,37 @@ final class McpToolRunner {
         JsonObject out = new JsonObject();
         out.addProperty("deleted", normalized);
         return out;
+    }
+
+
+    // ---------------------------------------------------------------- build, logs
+
+    private static JsonObject buildProject(Context context, JsonObject args) throws ToolError, Denied {
+        String id = projectId(args);
+        HashMap<String, Object> meta = requireProject(id);
+        if (!McpApproval.request(context, "Build project", "Build " + describe(meta) + " with the app's own build pipeline")) {
+            throw new Denied("The user denied building the project.");
+        }
+        return McpBuildBridge.startBuild(context, id);
+    }
+
+    private static JsonObject compileLog(JsonObject args) throws ToolError {
+        String id = projectId(args);
+        requireProject(id);
+        int max = Math.max(1000, Math.min(intArg(args, "max_chars", 20000), 100000));
+        String log = McpBuildBridge.compileLog(id, max);
+        JsonObject out = new JsonObject();
+        out.addProperty("log", log);
+        out.addProperty("has_log", !log.isEmpty());
+        return out;
+    }
+
+    private static JsonObject logcat(JsonObject args) {
+        if (args.has("clear") && args.get("clear").isJsonPrimitive() && args.get("clear").getAsBoolean()) McpLogBuffer.clear();
+        int limit = Math.max(1, Math.min(intArg(args, "limit", 200), 1000));
+        long after = 0L;
+        try { after = Long.parseLong(str(args, "after_seq", "0")); } catch (NumberFormatException ignored) { }
+        return McpLogBuffer.read(after, limit, str(args, "package", ""), str(args, "contains", ""), McpRelayService.running());
     }
 
     // ---------------------------------------------------------------- install

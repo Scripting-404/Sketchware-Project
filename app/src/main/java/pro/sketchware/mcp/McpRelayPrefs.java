@@ -22,6 +22,10 @@ final class McpRelayPrefs {
     static void setWorkerUrl(Context c, String value) { prefs(c).edit().putString(KEY_URL, value == null ? "" : value.trim()).apply(); }
     static boolean fullControl(Context c) { return prefs(c).getBoolean(KEY_FULL, false); }
     static void setFullControl(Context c, boolean value) { prefs(c).edit().putBoolean(KEY_FULL, value).apply(); }
+    static boolean followAi(Context c) { return prefs(c).getBoolean("follow_ai", true); }
+    static void setFollowAi(Context c, boolean value) { prefs(c).edit().putBoolean("follow_ai", value).apply(); }
+    static boolean autoOpen(Context c) { return prefs(c).getBoolean("auto_open", false); }
+    static void setAutoOpen(Context c, boolean value) { prefs(c).edit().putBoolean("auto_open", value).apply(); }
     static boolean autoConnect(Context c) { return prefs(c).getBoolean(KEY_AUTO, false); }
     static void setAutoConnect(Context c, boolean value) { prefs(c).edit().putBoolean(KEY_AUTO, value).apply(); }
 

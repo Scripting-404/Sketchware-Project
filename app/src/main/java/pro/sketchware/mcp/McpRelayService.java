@@ -61,6 +61,8 @@ public final class McpRelayService extends Service {
         return s != null && s.send("{\"type\":\"pair.new\"}");
     }
 
+    static boolean running() { return instance != null; }
+
     public static boolean revokeAllAccess() {
         McpRelayService s = instance;
         return s != null && s.send("{\"type\":\"revoke.all\"}");
@@ -90,6 +92,7 @@ public final class McpRelayService extends Service {
             return START_NOT_STICKY;
         }
         instance = this;
+        McpLogBuffer.register(getApplicationContext());
         connectNow();
         return START_STICKY;
     }
@@ -104,6 +107,7 @@ public final class McpRelayService extends Service {
             }
         }
         calls.shutdownNow();
+        McpLogBuffer.unregister(getApplicationContext());
         if (instance == this) instance = null;
         McpRelayState.setStatus("Disconnected", false);
         super.onDestroy();

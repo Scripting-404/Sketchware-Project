@@ -47,6 +47,11 @@ public final class McpRelayActivity extends AppCompatActivity {
     private CheckBox fullControlBox;
     private boolean ignoreCheck;
 
+    @Override protected void onResume() {
+        super.onResume();
+        McpFocus.followIfRecent(this);
+    }
+
     @Override protected void onCreate(@Nullable Bundle state) {
         super.onCreate(state);
         buildUi();
@@ -106,6 +111,19 @@ public final class McpRelayActivity extends AppCompatActivity {
         copyUrl.setOnClickListener(v -> copyBase("/mcp", "Connector URL copied"));
         copyAuth.setOnClickListener(v -> copyBase("/authorize", "Token page URL copied"));
         McpUi.text(this, content, "In your AI app add a custom connector with the connector URL. When the sign-in page opens, type the pairing code. Gemini asks for a Client ID and secret: enter any text. Clients that cannot use sign-in can use the token page instead.", 12);
+
+        McpUi.label(this, content, "WATCH THE AI WORK");
+        CheckBox followBox = new CheckBox(this);
+        followBox.setText("Take me to what the AI is editing when I open this screen");
+        followBox.setChecked(McpRelayPrefs.followAi(this));
+        followBox.setOnCheckedChangeListener((button, checked) -> McpRelayPrefs.setFollowAi(this, checked));
+        content.addView(followBox);
+        CheckBox openBox = new CheckBox(this);
+        openBox.setText("Open that screen by itself while the AI works (needs 'Display over other apps')");
+        openBox.setChecked(McpRelayPrefs.autoOpen(this));
+        openBox.setOnCheckedChangeListener((button, checked) -> McpRelayPrefs.setAutoOpen(this, checked));
+        content.addView(openBox);
+        McpUi.text(this, content, "A notification \"AI is working\" is always posted; tap it to jump to the code, blocks, permissions or build screen the AI is using.", 12);
 
         McpUi.label(this, content, "SAFETY");
         fullControlBox = new CheckBox(this);

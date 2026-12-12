@@ -452,6 +452,32 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         viewTabAdapter.a(false);
     }
 
+    // ---- MCP bridge: used by pro.sketchware.mcp.McpBuildBridge so an AI connector can drive this editor.
+
+    public void mcpSelectTab(int tab) {
+        if (viewPager != null && tab >= 0 && tab <= 2) viewPager.setCurrentItem(tab);
+    }
+
+    /** Presses Run unless a build is already in progress. Returns false when the editor is not ready. */
+    public boolean mcpStartBuild() {
+        if (q == null || btnRun == null) return false;
+        if (currentBuildTask != null && !currentBuildTask.canceled && !currentBuildTask.isBuildFinished) return false;
+        btnRun.performClick();
+        return true;
+    }
+
+    public void mcpCancelBuild() {
+        if (currentBuildTask != null && !currentBuildTask.canceled && !currentBuildTask.isBuildFinished) currentBuildTask.cancelBuild();
+    }
+
+    public void mcpClose(boolean save) {
+        if (save) {
+            saveChangesAndCloseProject();
+        } else {
+            new DiscardChangesProjectCloser(this).execute();
+        }
+    }
+
     private void saveChangesAndCloseProject() {
         k();
         SaveChangesProjectCloser saveChangesProjectCloser = new SaveChangesProjectCloser(this);
@@ -1336,10 +1362,12 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     FileUtil.cleanMyScKeepApk(sc_id, activity.q.finalToInstallApkPath);
                     FileUtil.deleteAllCacheFiles(activity.getCacheDir());
                 }
+                pro.sketchware.mcp.McpBuildBridge.onSuccess(activity.q.finalToInstallApkPath);
                 isBuildFinished = true;
             } catch (MissingFileException e) {
                 activity.runOnUiThread(() -> AnalyticsHelper.logExportProject(activity, "debug_apk", activity.sc_id, false));
                 isBuildFinished = true;
+                pro.sketchware.mcp.McpBuildBridge.onFailure("Missing " + (e.isMissingDirectory() ? "directory: " : "file: ") + e.getMissingFile().getAbsolutePath());
                 activity.runOnUiThread(() -> {
                     boolean isMissingDirectory = e.isMissingDirectory();
 
@@ -1364,12 +1392,14 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 activity.runOnUiThread(() -> AnalyticsHelper.logExportProject(activity, "debug_apk", activity.sc_id, false));
                 isBuildFinished = true;
                 activity.saveCompileLog(zy.getMessage());
+                pro.sketchware.mcp.McpBuildBridge.onFailure(zy.getMessage());
                 activity.runOnUiThread(activity::showCompileErrorSnackbar);
             } catch (Throwable tr) {
                 activity.runOnUiThread(() -> AnalyticsHelper.logExportProject(activity, "debug_apk", activity.sc_id, false));
                 isBuildFinished = true;
                 LogUtil.e("DesignActivity$BuildTask", "Failed to build project", tr);
                 activity.saveCompileLog(Log.getStackTraceString(tr));
+                pro.sketchware.mcp.McpBuildBridge.onFailure(Log.getStackTraceString(tr));
                 activity.runOnUiThread(activity::showCompileErrorSnackbar);
             } finally {
                 activity.runOnUiThread(this::onPostExecute);
@@ -1379,6 +1409,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         @Override
         public void onProgress(String progress, int step) {
             int totalSteps = 20;
+            pro.sketchware.mcp.McpBuildBridge.onProgress(progress, step);
 
             DesignActivity activity = getActivity();
             if (activity == null) return;
@@ -1418,6 +1449,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         public void cancelBuild() {
             canceled = true;
             onProgress(Helper.getResString(R.string.design_progress_canceling_build), -1);
+            pro.sketchware.mcp.McpBuildBridge.onCanceled();
             if (isShowingNotification) {
                 notificationManager.cancel(notificationId);
                 isShowingNotification = false;
@@ -1525,6 +1557,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     if (savedInstanceState == null) {
                         activity.checkForUnsavedProjectData();
                     }
+                    pro.sketchware.mcp.McpBuildBridge.onDesignReady(activity, DesignActivity.sc_id);
                 });
             }
         }
