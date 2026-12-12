@@ -24,6 +24,32 @@
         android:id="@+id/app_settings"
         android:icon="@drawable/ic_mtrl_settings"
         android:title="@string/common_word_settings" />
+
+    <item
+        android:id="@+id/drawer_mcp"
+        android:icon="@drawable/ic_ux_mcp"
+        android:title="MCP (AI control)" />
+
+    <item
+        android:id="@+id/drawer_mcp_relay"
+        android:icon="@drawable/ic_ux_mcp"
+        android:title="MCP Cloud relay" />
+
+    <item
+        android:id="@+id/drawer_profile"
+        android:icon="@drawable/ic_ux_profile"
+        android:title="Profile" />
+
+    <item
+        android:id="@+id/drawer_translator"
+        android:icon="@drawable/ic_ux_translate"
+        android:title="Translator" />
+
+    <item
+        android:id="@+id/drawer_effects"
+        android:icon="@drawable/ic_ux_effects"
+        android:title="Animations &amp; effects" />
+
     <item android:title="@string/common_word_apps">
         <menu>
             <item

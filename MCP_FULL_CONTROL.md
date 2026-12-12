@@ -57,3 +57,10 @@ Sebelum upload ada konfirmasi berisi nama Worker, ukuran, versi, dan SHA-256 kod
 Worker baru menolak jika namanya sudah dipakai (tidak menimpa tanpa sengaja). Setelah sukses, alamat Worker otomatis tersimpan
 di aplikasi dan tombol CONNECT NOW tersedia.
 Catatan keamanan: Worker meneruskan perintah AI ke HP Anda, jadi hanya upload kode dari sumber yang Anda percaya.
+
+## Paket UI (tahap 1)
+- Sidebar: MCP (AI control), MCP Cloud relay, Profile, Translator, Animations & effects (dengan ikon sendiri).
+- Animations & effects: transisi layar seluruh aplikasi (None, Fade, Slide, Zoom, Slide up), langsung berlaku, ada tombol Try it.
+- Profile: nama, username (gratis sekali; setelah itu maks. 2 kali per 30 hari), foto dari galeri; tersimpan hanya di HP.
+- Translator: 90+ bahasa lewat Google Translate (butuh internet). Hasil disimpan di HP dan dipakai lagi tanpa internet; ada daftar Saved dan Clear saved.
+  Memakai endpoint gratis tidak resmi (translate.googleapis.com, client=gtx); bisa berhenti bekerja sewaktu-waktu.

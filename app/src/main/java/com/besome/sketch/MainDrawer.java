@@ -108,6 +108,16 @@ public class MainDrawer extends NavigationView {
             Intent intent = new Intent(activity, AppSettings.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
             activity.startActivity(intent);
+        } else if (id == R.id.drawer_mcp) {
+            activity.startActivity(new Intent(activity, pro.sketchware.mcp.McpClientActivity.class));
+        } else if (id == R.id.drawer_mcp_relay) {
+            activity.startActivity(new Intent(activity, pro.sketchware.mcp.McpRelayActivity.class));
+        } else if (id == R.id.drawer_profile) {
+            activity.startActivity(new Intent(activity, pro.sketchware.ux.ProfileActivity.class));
+        } else if (id == R.id.drawer_translator) {
+            activity.startActivity(new Intent(activity, pro.sketchware.ux.TranslatorActivity.class));
+        } else if (id == R.id.drawer_effects) {
+            activity.startActivity(new Intent(activity, pro.sketchware.ux.UiEffectsActivity.class));
         } else if (id == R.id.create_release_keystore) {
             Intent intent = new Intent(activity, NewKeyStoreActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);

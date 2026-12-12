@@ -12,15 +12,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 /** Tiny programmatic-UI helpers shared by the relay screens. */
-final class McpUi {
+public final class McpUi {
     private McpUi() {}
 
-    static int dp(Context c, int value) {
+    public static int dp(Context c, int value) {
         return (int) (value * c.getResources().getDisplayMetrics().density + 0.5f);
     }
 
     /** Sets up a toolbar + scrolling column as the activity's content and returns the column. */
-    static LinearLayout screen(AppCompatActivity activity, String title) {
+    public static LinearLayout screen(AppCompatActivity activity, String title) {
         int pad = dp(activity, 16);
         LinearLayout root = new LinearLayout(activity);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -41,7 +41,7 @@ final class McpUi {
         return content;
     }
 
-    static TextView text(Context c, LinearLayout parent, String value, int sp) {
+    public static TextView text(Context c, LinearLayout parent, String value, int sp) {
         TextView view = new TextView(c);
         view.setText(value);
         view.setTextSize(sp);
@@ -50,14 +50,14 @@ final class McpUi {
         return view;
     }
 
-    static TextView label(Context c, LinearLayout parent, String value) {
+    public static TextView label(Context c, LinearLayout parent, String value) {
         TextView view = text(c, parent, value, 12);
         view.setTypeface(null, 1);
         view.setPadding(0, dp(c, 18), 0, dp(c, 4));
         return view;
     }
 
-    static EditText edit(Context c, LinearLayout parent, String hint) {
+    public static EditText edit(Context c, LinearLayout parent, String hint) {
         EditText view = new EditText(c);
         view.setSingleLine(true);
         view.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
@@ -67,14 +67,14 @@ final class McpUi {
         return view;
     }
 
-    static Button button(Context c, LinearLayout parent, String label) {
+    public static Button button(Context c, LinearLayout parent, String label) {
         Button b = new Button(c);
         b.setText(label);
         parent.addView(b);
         return b;
     }
 
-    static LinearLayout row(Context c, LinearLayout parent) {
+    public static LinearLayout row(Context c, LinearLayout parent) {
         LinearLayout row = new LinearLayout(c);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -83,7 +83,7 @@ final class McpUi {
     }
 
     /** Adds a button that shares the row width equally with its siblings. */
-    static Button rowButton(Context c, LinearLayout row, String label) {
+    public static Button rowButton(Context c, LinearLayout row, String label) {
         Button b = new Button(c);
         b.setText(label);
         b.setTextSize(12);

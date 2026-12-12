@@ -101,6 +101,24 @@
             android:theme="@style/Theme.SketchwarePro.SmallToolbar"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name="pro.sketchware.ux.ProfileActivity"
+            android:exported="false"
+            android:label="Profile"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="pro.sketchware.ux.TranslatorActivity"
+            android:exported="false"
+            android:label="Translator"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="pro.sketchware.ux.UiEffectsActivity"
+            android:exported="false"
+            android:label="Animations and effects"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name="pro.sketchware.mcp.McpDeployActivity"
             android:exported="false"
             android:label="Deploy relay Worker"

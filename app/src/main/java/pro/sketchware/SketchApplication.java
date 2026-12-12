@@ -82,6 +82,7 @@ public class SketchApplication extends Application {
             }
         });
         super.onCreate();
+        pro.sketchware.ux.UiEffects.install(this);
         ThemeManager.applyTheme(this, ThemeManager.getCurrentTheme(this));
         LanguageManager.applyLanguage(this);
         AnalyticsHelper.logDeviceAbi(this);
