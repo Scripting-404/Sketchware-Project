@@ -3,6 +3,7 @@
     <item
         android:id="@+id/action_mcp_client"
         android:title="MCP Client"
+        android:visible="false"
         android:icon="@drawable/ic_mtrl_settings"
         app:showAsAction="never" />
 </menu>

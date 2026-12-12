@@ -58,9 +58,14 @@ Worker baru menolak jika namanya sudah dipakai (tidak menimpa tanpa sengaja). Se
 di aplikasi dan tombol CONNECT NOW tersedia.
 Catatan keamanan: Worker meneruskan perintah AI ke HP Anda, jadi hanya upload kode dari sumber yang Anda percaya.
 
-## Paket UI (tahap 1)
-- Sidebar: MCP (AI control), MCP Cloud relay, Profile, Translator, Animations & effects (dengan ikon sendiri).
-- Animations & effects: transisi layar seluruh aplikasi (None, Fade, Slide, Zoom, Slide up), langsung berlaku, ada tombol Try it.
-- Profile: nama, username (gratis sekali; setelah itu maks. 2 kali per 30 hari), foto dari galeri; tersimpan hanya di HP.
-- Translator: 90+ bahasa lewat Google Translate (butuh internet). Hasil disimpan di HP dan dipakai lagi tanpa internet; ada daftar Saved dan Clear saved.
-  Memakai endpoint gratis tidak resmi (translate.googleapis.com, client=gtx); bisa berhenti bekerja sewaktu-waktu.
+## Paket UI (tahap 2: Sketchware Next)
+- Nama aplikasi: Sketchware Next. Ikon baru (gradien indigo-cyan, simbol "next" »), adaptive + themed icon.
+- Sidebar: satu entri MCP (relay ada di dalam layar MCP), Profile, System language, Animations & effects.
+- Tombol kembali pada layar tambahan sudah diperbaiki (toolbar mengganti listener yang dipasang sebelum setSupportActionBar).
+- Animasi seluruh interaksi: efek tekan (tombol/kartu/baris menyusut lalu memantul), animasi daftar masuk, animasi isi layar
+  saat dibuka, plus transisi layar; semua bisa diatur (3 tingkat intensitas) di Animations & effects.
+- Tema: sudut komponen Material lebih bulat (14/20/28dp).
+- Profile: nama, username (gratis sekali, lalu maks. 2x per 30 hari), foto; lokal di HP.
+- System language: bahasa bawaan (Inggris, Turki, Persia, Pashto) + 80an bahasa lain yang diterjemahkan Google Translate untuk
+  seluruh teks aplikasi (internet sekali), disimpan di HP, lalu dipakai offline. Bisa dilanjutkan jika terhenti. RTL otomatis.
+  Batas: dialog/pop-up/toast bisa tetap Inggris; terjemahan mesin tidak sempurna; memakai endpoint gratis tidak resmi.

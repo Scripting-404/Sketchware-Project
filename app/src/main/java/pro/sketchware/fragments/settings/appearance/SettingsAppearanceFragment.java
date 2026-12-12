@@ -126,18 +126,11 @@ public class SettingsAppearanceFragment extends qA {
                 getString(R.string.settings_language_persian)
         };
         int current = Math.max(0, Arrays.asList(languages).indexOf(LanguageManager.getLanguage(requireContext())));
-        binding.languageCurrent.setText(labels[current]);
+        String pack = pro.sketchware.ux.RuntimeLanguage.active(requireContext());
+        binding.languageCurrent.setText(pack.isEmpty() ? labels[current] : pro.sketchware.ux.LanguageCatalog.name(pack));
 
-        binding.language.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.settings_language_title)
-                .setSingleChoiceItems(labels, current, (dialog, which) -> {
-                    dialog.dismiss();
-                    if (which != current) {
-                        LanguageManager.setLanguageAndRestart(requireContext().getApplicationContext(), languages[which]);
-                    }
-                })
-                .setNegativeButton(R.string.common_word_cancel, null)
-                .show());
+        binding.language.setOnClickListener(v -> startActivity(new android.content.Intent(requireContext(), pro.sketchware.ux.LanguagePackActivity.class)));
+
     }
 
     private void updateThemeCardSelection(int theme) {

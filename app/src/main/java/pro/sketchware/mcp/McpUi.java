@@ -28,9 +28,10 @@ public final class McpUi {
         Toolbar toolbar = new Toolbar(activity);
         toolbar.setTitle(title);
         toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
-        toolbar.setNavigationOnClickListener(v -> activity.finish());
         root.addView(toolbar);
         activity.setSupportActionBar(toolbar);
+        // Must come after setSupportActionBar, which installs its own listener and would drop this one.
+        toolbar.setNavigationOnClickListener(v -> activity.onBackPressed());
         ScrollView scroll = new ScrollView(activity);
         LinearLayout content = new LinearLayout(activity);
         content.setOrientation(LinearLayout.VERTICAL);

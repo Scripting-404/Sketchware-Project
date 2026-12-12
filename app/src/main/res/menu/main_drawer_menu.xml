@@ -31,19 +31,14 @@
         android:title="MCP (AI control)" />
 
     <item
-        android:id="@+id/drawer_mcp_relay"
-        android:icon="@drawable/ic_ux_mcp"
-        android:title="MCP Cloud relay" />
-
-    <item
         android:id="@+id/drawer_profile"
         android:icon="@drawable/ic_ux_profile"
         android:title="Profile" />
 
     <item
-        android:id="@+id/drawer_translator"
+        android:id="@+id/drawer_language"
         android:icon="@drawable/ic_ux_translate"
-        android:title="Translator" />
+        android:title="System language" />
 
     <item
         android:id="@+id/drawer_effects"

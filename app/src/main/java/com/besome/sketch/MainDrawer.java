@@ -110,12 +110,10 @@ public class MainDrawer extends NavigationView {
             activity.startActivity(intent);
         } else if (id == R.id.drawer_mcp) {
             activity.startActivity(new Intent(activity, pro.sketchware.mcp.McpClientActivity.class));
-        } else if (id == R.id.drawer_mcp_relay) {
-            activity.startActivity(new Intent(activity, pro.sketchware.mcp.McpRelayActivity.class));
         } else if (id == R.id.drawer_profile) {
             activity.startActivity(new Intent(activity, pro.sketchware.ux.ProfileActivity.class));
-        } else if (id == R.id.drawer_translator) {
-            activity.startActivity(new Intent(activity, pro.sketchware.ux.TranslatorActivity.class));
+        } else if (id == R.id.drawer_language) {
+            activity.startActivity(new Intent(activity, pro.sketchware.ux.LanguagePackActivity.class));
         } else if (id == R.id.drawer_effects) {
             activity.startActivity(new Intent(activity, pro.sketchware.ux.UiEffectsActivity.class));
         } else if (id == R.id.create_release_keystore) {

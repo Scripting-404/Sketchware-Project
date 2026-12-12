@@ -107,9 +107,9 @@
             android:theme="@style/Theme.SketchwarePro.SmallToolbar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="pro.sketchware.ux.TranslatorActivity"
+            android:name="pro.sketchware.ux.LanguagePackActivity"
             android:exported="false"
-            android:label="Translator"
+            android:label="System language"
             android:theme="@style/Theme.SketchwarePro.SmallToolbar"
             android:windowSoftInputMode="adjustResize" />
         <activity
