@@ -31,11 +31,6 @@
         android:title="MCP (AI control)" />
 
     <item
-        android:id="@+id/drawer_profile"
-        android:icon="@drawable/ic_ux_profile"
-        android:title="Profile" />
-
-    <item
         android:id="@+id/drawer_language"
         android:icon="@drawable/ic_ux_translate"
         android:title="System language" />

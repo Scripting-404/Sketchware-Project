@@ -22,7 +22,7 @@
     <string name="app_settings_local_library_manager">Local library manager</string>
     <string name="app_settings_local_library_manager_desc">Manage and download local libraries</string>
     <string name="app_settings_open_working_directory">Open working directory</string>
-    <string name="app_settings_open_working_directory_desc">Open Sketchware Pro\'s directory and edit files in it</string>
+    <string name="app_settings_open_working_directory_desc">Open Sketchware Next\'s directory and edit files in it</string>
     <string name="app_settings_storage_desc">Storage usage, cache and auto delete</string>
     <string name="app_settings_device_category">Device</string>
     <string name="app_settings_select_an_action">Select an action</string>
@@ -165,7 +165,7 @@
     <string name="code_editor_select_language">Select language</string>
     <string name="code_editor_select_theme">Select theme</string>
     <string name="collect_error_copied">Copied</string>
-    <string name="collect_error_message">An error occurred while running Sketchware Pro. Do you want to report this error log so that we can fix it? No personal information will be included.</string>
+    <string name="collect_error_message">An error occurred while running Sketchware Next. Do you want to report this error log so that we can fix it? No personal information will be included.</string>
     <string name="collect_error_show_error">Show error</string>
     <string name="color_picker_attr_colors_title">%1$s Colors :</string>
     <string name="color_picker_enable_material3_first">Please enable Material3 in the Library Manager first</string>
@@ -209,7 +209,7 @@
     <string name="config_backup_filename_format_message">This defines how SWB backup files get named.\nAvailable variables:\n - $projectName - Project name\n - $versionCode - App version code\n - $versionName - App version name\n - $pkgName - App package name\n - $timeInMs - Time during backup in milliseconds\n\nAdditionally, you can format your own time like this using Java\'s date formatter syntax:\n$time(yyyy-MM-dd\'T\'HHmmss)\n</string>
     <string name="config_couldnt_acquire_root">Couldn\'t acquire root access</string>
     <string name="config_couldnt_parse_app_settings">Couldn\'t parse App Settings! Restoring defaults.</string>
-    <string name="config_overlay_permission_message">Background building requires permission to display over other apps to show floating progress while Sketchware Pro is running in the background. Please enable this permission in settings.</string>
+    <string name="config_overlay_permission_message">Background building requires permission to display over other apps to show floating progress while Sketchware Next is running in the background. Please enable this permission in settings.</string>
     <string name="config_overlay_permission_title">Display Over Other Apps Permission</string>
     <string name="config_reset_to_default_complete">Reset to default complete.</string>
     <string name="custom_blocks_block_already_in_collection">This block already exists in your collection</string>
@@ -240,7 +240,7 @@
     <string name="design_install_failed_result_code">Failed to install package, result code: %1$d. Logs are available in /Internal storage/.sketchware/debug.txt</string>
     <string name="design_install_last_built_apk">Install last built APK</string>
     <string name="design_install_prompt_launched">App install prompt launched</string>
-    <string name="design_missing_directory_message">A directory important for building is missing. Sketchware Pro can try creating %1$s if you\'d like to.</string>
+    <string name="design_missing_directory_message">A directory important for building is missing. Sketchware Next can try creating %1$s if you\'d like to.</string>
     <string name="design_missing_file_message">A file needed for building is missing. Put the correct file back to %1$s and try building again.</string>
     <string name="design_no_root_access">No root access granted. Continuing using default package install prompt.</string>
     <string name="design_open_app">Open App</string>
@@ -362,10 +362,10 @@
     <string name="logic_click_listener_type_cant_be_empty">Type can\'t be empty</string>
     <string name="logic_editor_couldnt_load_font">Couldn\'t load font</string>
     <string name="logic_main_activity_cannot_be_deleted">Main activity cannot be deleted</string>
-    <string name="main_android11_storage_permission_message">Starting with Android 11, Sketchware Pro needs a new permission to avoid taking ages to build projects. Don\'t worry, we can\'t do more to storage than with current granted permissions.</string>
+    <string name="main_android11_storage_permission_message">Starting with Android 11, Sketchware Next needs a new permission to avoid taking ages to build projects. Don\'t worry, we can\'t do more to storage than with current granted permissions.</string>
     <string name="main_dont_copy">Don\'t copy</string>
     <string name="main_failed_copy_backup_temp">Failed to copy backup file to temporary location: %1$s</string>
-    <string name="main_major_changes_description">There have been major changes since v6.3.0 fix1, and it\'s very important to know them all if you want your projects to still work.\n\nYou can view all changes whenever you want at the About Sketchware Pro screen.</string>
+    <string name="main_major_changes_description">There have been major changes since v6.3.0 fix1, and it\'s very important to know them all if you want your projects to still work.\n\nYou can view all changes whenever you want at the About Sketchware Next screen.</string>
     <string name="main_major_changes_title">Major changes in v7.0.0</string>
     <string name="main_view_changes">View changes</string>
     <string name="manage_app_compat_add_new_attribute">Add new attribute</string>
@@ -533,17 +533,17 @@
     </plurals>
     <string name="storage_auto_delete_after">Auto delete after</string>
     <string name="storage_auto_delete_build_success">After build success</string>
-    <string name="storage_auto_delete_desc">Delete Sketchware Pro temp build files and app cache automatically</string>
+    <string name="storage_auto_delete_desc">Delete Sketchware Next temp build files and app cache automatically</string>
     <string name="storage_clean">Clean</string>
     <string name="storage_clean_done">Storage cleaned</string>
-    <string name="storage_clean_message">Delete Sketchware Pro temp build files and app cache? They are recreated on the next build.</string>
+    <string name="storage_clean_message">Delete Sketchware Next temp build files and app cache? They are recreated on the next build.</string>
     <string name="storage_cleaning">Cleaning storage...</string>
     <string name="storage_calculating">Calculating…</string>
     <string name="storage_free">Free</string>
     <string name="storage_other_used">Other</string>
     <string name="storage_section_auto_delete">Auto delete</string>
     <string name="storage_section_cache">Cache</string>
-    <string name="storage_sketchware_used">Sketchware Pro used</string>
+    <string name="storage_sketchware_used">Sketchware Next used</string>
     <string name="storage_sketchware_folder">.sketchware folder</string>
     <string name="storage_app_files">App files</string>
     <string name="storage_app_databases">App databases</string>

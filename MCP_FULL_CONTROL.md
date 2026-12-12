@@ -69,3 +69,13 @@ Catatan keamanan: Worker meneruskan perintah AI ke HP Anda, jadi hanya upload ko
 - System language: bahasa bawaan (Inggris, Turki, Persia, Pashto) + 80an bahasa lain yang diterjemahkan Google Translate untuk
   seluruh teks aplikasi (internet sekali), disimpan di HP, lalu dipakai offline. Bisa dilanjutkan jika terhenti. RTL otomatis.
   Batas: dialog/pop-up/toast bisa tetap Inggris; terjemahan mesin tidak sempurna; memakai endpoint gratis tidak resmi.
+
+## Paket UI (tahap 3)
+- Ikon: logo S pen-nib asli dipertahankan, label PRO menjadi NEXT, latar gradien biru yang lebih modern + efek kaca.
+- Nama: semua teks "Sketchware Pro" di string aplikasi (semua bahasa) menjadi "Sketchware Next".
+- Tab Profile dihapus.
+- Halaman tambahan (MCP relay/deploy/guide, System language, Animations, Custom theme, Installation mode) memakai komponen baru:
+  kartu membulat, tombol Material beranimasi, kolom input dengan garis aktif, daftar masuk bertahap.
+- Settings > Custom theme: 12 palet aksen + mode gelap hitam pekat (AMOLED). Butuh Android 10+.
+- Settings > Installation mode: System installer / Shizuku / Root. Jika mode tidak tersedia, otomatis memakai installer sistem.
+  Pengguna lama yang mengaktifkan "install with root" tetap dianggap mode Root sampai memilih mode baru.

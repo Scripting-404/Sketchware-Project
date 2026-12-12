@@ -110,11 +110,14 @@ public final class LanguagePackActivity extends AppCompatActivity {
         t.setText(label(code));
         t.setTextSize(15);
         t.setClickable(true);
-        t.setBackgroundResource(android.R.drawable.list_selector_background);
-        int pad = McpUi.dp(this, 14);
+        t.setBackground(McpUi.pill(this, false));
+        t.setTextColor(McpUi.color(this, com.google.android.material.R.attr.colorOnSurface, 0xFF000000));
+        int pad = McpUi.dp(this, 16);
         t.setPadding(pad, pad, pad, pad);
         t.setOnClickListener(v -> actions(code));
-        list.addView(t, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(-1, -2);
+        rowParams.topMargin = McpUi.dp(this, 5);
+        list.addView(t, rowParams);
         rows.add(t);
         rowKeys.add(code.isEmpty() ? "system default" : (LanguageCatalog.name(code) + " " + code).toLowerCase(Locale.ROOT));
     }

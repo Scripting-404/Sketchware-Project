@@ -533,17 +533,17 @@
     </plurals>
     <string name="storage_auto_delete_after">زمان حذف خودکار</string>
     <string name="storage_auto_delete_build_success">پس از موفقیت ساخت</string>
-    <string name="storage_auto_delete_desc">حذف خودکار فایل‌های موقت ساخت و کش برنامه Sketchware Pro</string>
+    <string name="storage_auto_delete_desc">حذف خودکار فایل‌های موقت ساخت و کش برنامه Sketchware Next</string>
     <string name="storage_clean">پاک‌سازی</string>
     <string name="storage_clean_done">حافظه پاک شد</string>
-    <string name="storage_clean_message">فایل‌های موقت ساخت Sketchware Pro و کش برنامه حذف شوند؟ آن‌ها در ساخت بعدی دوباره ساخته می‌شوند.</string>
+    <string name="storage_clean_message">فایل‌های موقت ساخت Sketchware Next و کش برنامه حذف شوند؟ آن‌ها در ساخت بعدی دوباره ساخته می‌شوند.</string>
     <string name="storage_cleaning">در حال پاک‌سازی حافظه...</string>
     <string name="storage_calculating">در حال محاسبه…</string>
     <string name="storage_free">خالی</string>
     <string name="storage_other_used">سایر</string>
     <string name="storage_section_auto_delete">حذف خودکار</string>
     <string name="storage_section_cache">کش</string>
-    <string name="storage_sketchware_used">مصرف Sketchware Pro</string>
+    <string name="storage_sketchware_used">مصرف Sketchware Next</string>
     <string name="storage_sketchware_folder">پوشهٔ .sketchware</string>
     <string name="storage_app_files">فایل‌های برنامه</string>
     <string name="storage_app_databases">پایگاه‌های داده برنامه</string>

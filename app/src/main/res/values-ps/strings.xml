@@ -557,7 +557,7 @@ ACTION_VIEW
     <string name="title_compatible_chrome_browser">د کروم لټونګر ته اړتیا ده</string>
     <string name="title_discord_community">ډیسکارډ</string>
     <string name="title_telegram_community">ټیلیګرام</string>
-    <string name="title_sketchware">سکیچویر پرو (Sketchware Pro)</string>
+    <string name="title_sketchware">سکیچویر پرو (Sketchware Next)</string>
     <string name="view_panel_title_layouts">ډیزاینونه (Layouts)</string>
     <string name="view_panel_title_widgets">ویجټونه</string>
     <string name="view_widget_favorites_delete_message">آیا ډاډه یاست چې غواړئ خپل خوندي شوی ویجټ له «زما ټولګه» څخه ړنګ کړئ؟ دا عمل نشي بېرته ګرځیدلی.</string>

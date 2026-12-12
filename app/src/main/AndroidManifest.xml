@@ -101,11 +101,22 @@
             android:theme="@style/Theme.SketchwarePro.SmallToolbar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="pro.sketchware.ux.ProfileActivity"
+            android:name="pro.sketchware.ux.CustomThemeActivity"
             android:exported="false"
-            android:label="Profile"
-            android:theme="@style/Theme.SketchwarePro.SmallToolbar"
-            android:windowSoftInputMode="adjustResize" />
+            android:label="Custom theme"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar" />
+        <activity
+            android:name="pro.sketchware.ux.InstallModeActivity"
+            android:exported="false"
+            android:label="Installation mode"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar" />
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <activity
             android:name="pro.sketchware.ux.LanguagePackActivity"
             android:exported="false"

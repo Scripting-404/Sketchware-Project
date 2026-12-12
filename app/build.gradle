@@ -126,6 +126,8 @@ dependencies {
     implementation libs.filepicker
 
     implementation libs.libsu
+    implementation libs.shizuku.api
+    implementation libs.shizuku.provider
     implementation libs.libadb
     implementation libs.insetter
 

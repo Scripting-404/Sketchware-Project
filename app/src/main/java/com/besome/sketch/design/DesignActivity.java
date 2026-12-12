@@ -385,7 +385,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             toRemoteDebug();
             return;
         }
-        if (!ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_ROOT_AUTO_INSTALL_PROJECTS)) {
+        if (pro.sketchware.ux.InstallMode.useShizuku(this)) {
+            installWithShizukuOrFallback();
+        } else if (!pro.sketchware.ux.InstallMode.useRoot(this)) {
             requestPackageInstallerInstall();
         } else {
             File apkUri = new File(q.finalToInstallApkPath);
@@ -424,6 +426,26 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 }
             });
         }
+    }
+
+    private void installWithShizukuOrFallback() {
+        if (!pro.sketchware.ux.InstallMode.shizukuGranted()) {
+            SketchwareUtil.toastError("Shizuku is not ready. Using the system installer.");
+            requestPackageInstallerInstall();
+            return;
+        }
+        pro.sketchware.ux.InstallMode.installWithShizuku(this, new File(q.finalToInstallApkPath), (ok, message) -> {
+            if (ok) {
+                SketchwareUtil.toast(Helper.getResString(R.string.design_package_installed));
+                if (ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_ROOT_AUTO_OPEN_AFTER_INSTALLING)) {
+                    Intent launcher = getPackageManager().getLaunchIntentForPackage(q.packageName);
+                    if (launcher != null) startActivity(launcher);
+                }
+            } else {
+                SketchwareUtil.toastError(message, Toast.LENGTH_LONG);
+                requestPackageInstallerInstall();
+            }
+        });
     }
 
     private void requestPackageInstallerInstall() {

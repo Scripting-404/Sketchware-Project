@@ -556,7 +556,7 @@ ACTION_VIEW
     <string name="title_compatible_chrome_browser">Chrome Tarayıcı Gerekli</string>
     <string name="title_discord_community">Discord</string>
     <string name="title_telegram_community">Telegram</string>
-    <string name="title_sketchware">Sketchware Pro</string>
+    <string name="title_sketchware">Sketchware Next</string>
     <string name="view_panel_title_layouts">Düzenler</string>
     <string name="view_panel_title_widgets">Widget\'lar</string>
     <string name="view_widget_favorites_delete_message">Kaydettiğiniz widget\'ı Koleksiyonum\'dan silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
@@ -635,7 +635,7 @@ ACTION_VIEW
     <string name="assets_manager_nofiles_title">Burada dosya yok</string>
     <string name="assets_manager_nofiles_body">Burada henüz hiç dosyanız yok, bir tane oluşturmayı deneyin.</string>
     <string name="assets_manager_rename">Yeniden adlandır</string>
-    <string name="about_title">Sketchware Pro Hakkında</string>
+    <string name="about_title">Sketchware Next Hakkında</string>
     <string name="about_team_title">Ekip</string>
     <string name="about_changelog_title">Değişiklik günlüğü</string>
     <string name="about_beta_changes_title">Beta Değişiklikleri</string>
@@ -756,7 +756,7 @@ ACTION_VIEW
     <string name="pref_enable_block_text_input_highlightin">Blok metin girişi vurgulamasını etkinleştir</string>
     <string name="pref_default_is_quot_projectname_v">Varsayılan: &amp;quot;$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)&amp;quot;</string>
     <string name="pref_backup_filename_format">Yedek dosya adı biçimi</string>
-    <string name="pref_show_floating_build_progress_when">Sketchware Pro duraklatıldığında kayan derleme ilerlemesini göster. Üstte gösterme izni gerektirir.</string>
+    <string name="pref_show_floating_build_progress_when">Sketchware Next duraklatıldığında kayan derleme ilerlemesini göster. Üstte gösterme izni gerektirir.</string>
     <string name="pref_background_building">Arka planda derleme</string>
     <string name="msg_add_to_androidmanifest">AndroidManifest\'e ekle</string>
     <string name="msg_edit_with">Şununla düzenle...</string>

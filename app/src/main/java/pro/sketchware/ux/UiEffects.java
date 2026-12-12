@@ -49,6 +49,7 @@ public final class UiEffects {
     /** Registers everything once, from Application.onCreate. */
     public static void install(Application app) {
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityPreCreated(Activity activity, Bundle state) { UiTheme.apply(activity); }
             @Override public void onActivityCreated(Activity activity, Bundle state) {
                 transition(activity, true);
                 UiEngine.onCreated(activity, state == null);

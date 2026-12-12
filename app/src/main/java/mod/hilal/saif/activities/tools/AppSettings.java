@@ -110,6 +110,8 @@ public class AppSettings extends BaseAppCompatActivity {
 
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings_applications, getString(R.string.app_settings), getString(R.string.app_settings_desc), new ActivityLauncher(ConfigActivity.class)), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.settings_appearance), Helper.getResString(R.string.settings_appearance_description), openSettingsActivity(SettingsActivity.SETTINGS_APPEARANCE_FRAGMENT)), true);
+        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_palette, "Custom theme", "Accent colors and pure black dark mode", new ActivityLauncher(pro.sketchware.ux.CustomThemeActivity.class)), true);
+        generalCategory.addLibraryItem(createPreference(R.drawable.ic_ux_install, "Installation mode", "System installer, Shizuku or root", new ActivityLauncher(pro.sketchware.ux.InstallModeActivity.class)), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_folder, getString(R.string.app_settings_open_working_directory), getString(R.string.app_settings_open_working_directory_desc), v -> openWorkingDirectory()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, getString(R.string.app_settings_sign_apk_with_testkey), getString(R.string.app_settings_sign_apk_with_testkey_desc), v -> signApkFileDialog()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.main_drawer_title_system_settings), getString(R.string.app_settings_system_settings_desc), new ActivityLauncher(SystemSettingActivity.class)), false);

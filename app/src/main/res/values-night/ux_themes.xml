@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ThemeOverlay.Next.Indigo" parent="">
+        <item name="colorPrimary">#A1A8F7</item>
+        <item name="colorOnPrimary">#0C1145</item>
+        <item name="colorPrimaryContainer">#1F266F</item>
+        <item name="colorOnPrimaryContainer">#D1D4FA</item>
+        <item name="colorSecondary">#BEC0DA</item>
+        <item name="colorOnSecondary">#21233B</item>
+        <item name="colorSecondaryContainer">#3C3F5D</item>
+        <item name="colorOnSecondaryContainer">#DEE0ED</item>
+    </style>
+    <style name="ThemeOverlay.Next.Ocean" parent="">
+        <item name="colorPrimary">#9ED4FA</item>
+        <item name="colorOnPrimary">#0A2E47</item>
+        <item name="colorPrimaryContainer">#1D4F72</item>
+        <item name="colorOnPrimaryContainer">#D0E9FB</item>
+        <item name="colorSecondary">#BDCFDB</item>
+        <item name="colorOnSecondary">#20303C</item>
+        <item name="colorSecondaryContainer">#3B4F5E</item>
+        <item name="colorOnSecondaryContainer">#DEE7ED</item>
+    </style>
+    <style name="ThemeOverlay.Next.Teal" parent="">
+        <item name="colorPrimary">#9CFCF4</item>
+        <item name="colorOnPrimary">#084944</item>
+        <item name="colorPrimaryContainer">#1A756D</item>
+        <item name="colorOnPrimaryContainer">#CFFCF9</item>
+        <item name="colorSecondary">#BCDCDA</item>
+        <item name="colorOnSecondary">#1F3D3A</item>
+        <item name="colorSecondaryContainer">#3A5F5C</item>
+        <item name="colorOnSecondaryContainer">#DDEEEC</item>
+    </style>
+    <style name="ThemeOverlay.Next.Forest" parent="">
+        <item name="colorPrimary">#A6F2BF</item>
+        <item name="colorOnPrimary">#104121</item>
+        <item name="colorPrimaryContainer">#256A3C</item>
+        <item name="colorOnPrimaryContainer">#D4F7E0</item>
+        <item name="colorSecondary">#C0D8C8</item>
+        <item name="colorOnSecondary">#23392A</item>
+        <item name="colorSecondaryContainer">#3F5A48</item>
+        <item name="colorOnSecondaryContainer">#DFECE3</item>
+    </style>
+    <style name="ThemeOverlay.Next.Lime" parent="">
+        <item name="colorPrimary">#D3F5A3</item>
+        <item name="colorOnPrimary">#2D430E</item>
+        <item name="colorPrimaryContainer">#4E6D22</item>
+        <item name="colorOnPrimaryContainer">#E9F9D2</item>
+        <item name="colorSecondary">#CED9BF</item>
+        <item name="colorOnSecondary">#303A22</item>
+        <item name="colorSecondaryContainer">#4F5B3E</item>
+        <item name="colorOnSecondaryContainer">#E7ECDF</item>
+    </style>
+    <style name="ThemeOverlay.Next.Amber" parent="">
+        <item name="colorPrimary">#FFE099</item>
+        <item name="colorOnPrimary">#4B3706</item>
+        <item name="colorPrimaryContainer">#785B17</item>
+        <item name="colorOnPrimaryContainer">#FEEFCD</item>
+        <item name="colorSecondary">#DDD3BB</item>
+        <item name="colorOnSecondary">#3E341E</item>
+        <item name="colorSecondaryContainer">#605439</item>
+        <item name="colorOnSecondaryContainer">#EEE9DD</item>
+    </style>
+    <style name="ThemeOverlay.Next.Orange" parent="">
+        <item name="colorPrimary">#FFBE99</item>
+        <item name="colorOnPrimary">#4B2006</item>
+        <item name="colorPrimaryContainer">#783A17</item>
+        <item name="colorOnPrimaryContainer">#FEDFCD</item>
+        <item name="colorSecondary">#DDC7BB</item>
+        <item name="colorOnSecondary">#3E2A1E</item>
+        <item name="colorSecondaryContainer">#604739</item>
+        <item name="colorOnSecondaryContainer">#EEE3DD</item>
+    </style>
+    <style name="ThemeOverlay.Next.Coral" parent="">
+        <item name="colorPrimary">#FAA49E</item>
+        <item name="colorOnPrimary">#470E0A</item>
+        <item name="colorPrimaryContainer">#72221D</item>
+        <item name="colorOnPrimaryContainer">#FBD3D0</item>
+        <item name="colorSecondary">#DBBFBD</item>
+        <item name="colorOnSecondary">#3C2220</item>
+        <item name="colorSecondaryContainer">#5E3E3B</item>
+        <item name="colorOnSecondaryContainer">#EDDFDE</item>
+    </style>
+    <style name="ThemeOverlay.Next.Rose" parent="">
+        <item name="colorPrimary">#F7A1C0</item>
+        <item name="colorOnPrimary">#450C21</item>
+        <item name="colorPrimaryContainer">#6F1F3D</item>
+        <item name="colorOnPrimaryContainer">#FAD1E0</item>
+        <item name="colorSecondary">#DABEC8</item>
+        <item name="colorOnSecondary">#3B212A</item>
+        <item name="colorSecondaryContainer">#5D3C48</item>
+        <item name="colorOnSecondaryContainer">#EDDEE4</item>
+    </style>
+    <style name="ThemeOverlay.Next.Magenta" parent="">
+        <item name="colorPrimary">#F2A6EC</item>
+        <item name="colorOnPrimary">#41103D</item>
+        <item name="colorPrimaryContainer">#6A2564</item>
+        <item name="colorOnPrimaryContainer">#F7D4F4</item>
+        <item name="colorSecondary">#D8C0D6</item>
+        <item name="colorOnSecondary">#392337</item>
+        <item name="colorSecondaryContainer">#5A3F58</item>
+        <item name="colorOnSecondaryContainer">#ECDFEB</item>
+    </style>
+    <style name="ThemeOverlay.Next.Violet" parent="">
+        <item name="colorPrimary">#CCA3F5</item>
+        <item name="colorOnPrimary">#290E43</item>
+        <item name="colorPrimaryContainer">#47226D</item>
+        <item name="colorOnPrimaryContainer">#E5D2F9</item>
+        <item name="colorSecondary">#CCBFD9</item>
+        <item name="colorOnSecondary">#2E223A</item>
+        <item name="colorSecondaryContainer">#4C3E5B</item>
+        <item name="colorOnSecondaryContainer">#E6DFEC</item>
+    </style>
+    <style name="ThemeOverlay.Next.Graphite" parent="">
+        <item name="colorPrimary">#C0CAD8</item>
+        <item name="colorOnPrimary">#26282C</item>
+        <item name="colorPrimaryContainer">#43474C</item>
+        <item name="colorOnPrimaryContainer">#E1E5EA</item>
+        <item name="colorSecondary">#CACCCE</item>
+        <item name="colorOnSecondary">#2C2E2F</item>
+        <item name="colorSecondaryContainer">#4B4C4E</item>
+        <item name="colorOnSecondaryContainer">#E5E5E6</item>
+    </style>
+    <style name="ThemeOverlay.Next.Amoled" parent="">
+        <item name="android:colorBackground">#000000</item>
+        <item name="colorSurface">#000000</item>
+        <item name="colorSurfaceDim">#000000</item>
+        <item name="colorSurfaceContainerLowest">#000000</item>
+        <item name="colorSurfaceContainerLow">#0A0A0A</item>
+        <item name="colorSurfaceContainer">#101010</item>
+        <item name="colorSurfaceContainerHigh">#161616</item>
+        <item name="colorSurfaceContainerHighest">#1C1C1C</item>
+    </style>
+</resources>

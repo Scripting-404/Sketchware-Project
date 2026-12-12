@@ -18,11 +18,13 @@ public final class UiEffectsActivity extends AppCompatActivity {
         McpUi.text(this, content, "Motion for every interaction in the app. Changes apply immediately; try pressing the options on this screen.", 14);
 
         McpUi.label(this, content, "INTERACTIONS");
-        content.addView(toggle("Press effect: buttons, cards and rows shrink when touched and spring back", UiEffects.press(this), UiEffects::setPress));
-        content.addView(toggle("List animation: rows slide and fade in as they appear", UiEffects.lists(this), UiEffects::setLists));
-        content.addView(toggle("Screen entrance: content rises in when a screen opens", UiEffects.entrance(this), UiEffects::setEntrance));
+        LinearLayout inter = McpUi.card(this, content);
+        inter.addView(toggle("Press effect: buttons, cards and rows shrink when touched and spring back", UiEffects.press(this), UiEffects::setPress));
+        inter.addView(toggle("List animation: rows slide and fade in as they appear", UiEffects.lists(this), UiEffects::setLists));
+        inter.addView(toggle("Screen entrance: content rises in when a screen opens", UiEffects.entrance(this), UiEffects::setEntrance));
 
         McpUi.label(this, content, "INTENSITY");
+        LinearLayout intensityCard = McpUi.card(this, content);
         RadioGroup intensity = new RadioGroup(this);
         String[] names = {"Subtle", "Normal", "Playful"};
         for (int i = 0; i < names.length; i++) {
@@ -33,9 +35,10 @@ public final class UiEffectsActivity extends AppCompatActivity {
             intensity.addView(b);
         }
         intensity.setOnCheckedChangeListener((g, id) -> UiEffects.setIntensity(this, id - 2000));
-        content.addView(intensity);
+        intensityCard.addView(intensity);
 
         McpUi.label(this, content, "SCREEN TRANSITION");
+        LinearLayout transitionCard = McpUi.card(this, content);
         RadioGroup group = new RadioGroup(this);
         String current = UiEffects.style(this);
         for (int i = 0; i < UiEffects.STYLE_IDS.length; i++) {
@@ -49,7 +52,7 @@ public final class UiEffectsActivity extends AppCompatActivity {
             int index = id - 1000;
             if (index >= 0 && index < UiEffects.STYLE_IDS.length) UiEffects.setStyle(this, UiEffects.STYLE_IDS[index]);
         });
-        content.addView(group);
+        transitionCard.addView(group);
         McpUi.button(this, content, "TRY THE TRANSITION").setOnClickListener(v -> startActivity(new Intent(this, UiEffectsActivity.class)));
     }
 

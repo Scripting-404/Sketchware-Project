@@ -22,7 +22,7 @@
     <string name="app_settings_local_library_manager">Yerel kütüphane yöneticisi</string>
     <string name="app_settings_local_library_manager_desc">Yerel kütüphaneleri yönetin ve indirin</string>
     <string name="app_settings_open_working_directory">Çalışma dizinini aç</string>
-    <string name="app_settings_open_working_directory_desc">Sketchware Pro dizinini açın ve içindeki dosyaları düzenleyin</string>
+    <string name="app_settings_open_working_directory_desc">Sketchware Next dizinini açın ve içindeki dosyaları düzenleyin</string>
     <string name="app_settings_storage_desc">Depolama kullanımı, önbellek ve otomatik silme</string>
     <string name="app_settings_device_category">Cihaz</string>
     <string name="app_settings_select_an_action">Bir işlem seçin</string>
@@ -165,7 +165,7 @@
     <string name="code_editor_select_language">Dil seç</string>
     <string name="code_editor_select_theme">Tema seç</string>
     <string name="collect_error_copied">Kopyalandı</string>
-    <string name="collect_error_message">Sketchware Pro çalışırken bir hata oluştu. Düzeltebilmemiz için bu hata kaydını bildirmek ister misiniz? Hiçbir kişisel bilgi eklenmez.</string>
+    <string name="collect_error_message">Sketchware Next çalışırken bir hata oluştu. Düzeltebilmemiz için bu hata kaydını bildirmek ister misiniz? Hiçbir kişisel bilgi eklenmez.</string>
     <string name="collect_error_show_error">Hatayı göster</string>
     <string name="color_picker_attr_colors_title">%1$s Renkleri :</string>
     <string name="color_picker_enable_material3_first">Lütfen önce Kütüphane Yöneticisi\'nde Material3\'ü etkinleştirin</string>
@@ -209,7 +209,7 @@
     <string name="config_backup_filename_format_message">Bu, SWB yedek dosyalarının nasıl adlandırılacağını belirler.\nKullanılabilir değişkenler:\n - $projectName - Proje adı\n - $versionCode - Uygulama sürüm kodu\n - $versionName - Uygulama sürüm adı\n - $pkgName - Uygulama paket adı\n - $timeInMs - Yedekleme zamanı (milisaniye)\n\nAyrıca Java tarih biçimlendirici söz dizimini kullanarak kendi zaman biçiminizi şöyle tanımlayabilirsiniz:\n$time(yyyy-MM-dd\'T\'HHmmss)\n</string>
     <string name="config_couldnt_acquire_root">Root erişimi alınamadı</string>
     <string name="config_couldnt_parse_app_settings">Uygulama ayarları ayrıştırılamadı! Varsayılanlar geri yükleniyor.</string>
-    <string name="config_overlay_permission_message">Arka planda derleme, Sketchware Pro arka planda çalışırken kayan ilerleme göstergesini gösterebilmek için diğer uygulamaların üzerinde gösterme iznine ihtiyaç duyar. Lütfen bu izni ayarlardan etkinleştirin.</string>
+    <string name="config_overlay_permission_message">Arka planda derleme, Sketchware Next arka planda çalışırken kayan ilerleme göstergesini gösterebilmek için diğer uygulamaların üzerinde gösterme iznine ihtiyaç duyar. Lütfen bu izni ayarlardan etkinleştirin.</string>
     <string name="config_overlay_permission_title">Diğer Uygulamaların Üzerinde Gösterme İzni</string>
     <string name="config_reset_to_default_complete">Varsayılana sıfırlama tamamlandı.</string>
     <string name="custom_blocks_block_already_in_collection">Bu blok koleksiyonunuzda zaten mevcut</string>
@@ -240,7 +240,7 @@
     <string name="design_install_failed_result_code">Paket yüklenemedi, sonuç kodu: %1$d. Kayıtlar /Internal storage/.sketchware/debug.txt konumunda</string>
     <string name="design_install_last_built_apk">Son derlenen APK\'yı yükle</string>
     <string name="design_install_prompt_launched">Uygulama yükleme istemi açıldı</string>
-    <string name="design_missing_directory_message">Derleme için önemli bir klasör eksik. İsterseniz Sketchware Pro %1$s klasörünü oluşturmayı deneyebilir.</string>
+    <string name="design_missing_directory_message">Derleme için önemli bir klasör eksik. İsterseniz Sketchware Next %1$s klasörünü oluşturmayı deneyebilir.</string>
     <string name="design_missing_file_message">Derleme için gereken bir dosya eksik. Doğru dosyayı %1$s konumuna geri koyup yeniden derlemeyi deneyin.</string>
     <string name="design_no_root_access">Root erişimi verilmedi. Varsayılan paket yükleme istemiyle devam ediliyor.</string>
     <string name="design_open_app">Uygulamayı aç</string>
@@ -362,10 +362,10 @@
     <string name="logic_click_listener_type_cant_be_empty">Tür boş olamaz</string>
     <string name="logic_editor_couldnt_load_font">Yazı tipi yüklenemedi</string>
     <string name="logic_main_activity_cannot_be_deleted">Ana aktivite silinemez</string>
-    <string name="main_android11_storage_permission_message">Android 11 ile birlikte Sketchware Pro, projeleri derlemenin çok uzun sürmemesi için yeni bir izne ihtiyaç duyar. Endişelenmeyin, depolamada mevcut verilen izinlerle yapabileceğimizden fazlasını yapamayız.</string>
+    <string name="main_android11_storage_permission_message">Android 11 ile birlikte Sketchware Next, projeleri derlemenin çok uzun sürmemesi için yeni bir izne ihtiyaç duyar. Endişelenmeyin, depolamada mevcut verilen izinlerle yapabileceğimizden fazlasını yapamayız.</string>
     <string name="main_dont_copy">Kopyalama</string>
     <string name="main_failed_copy_backup_temp">Yedek dosyası geçici konuma kopyalanamadı: %1$s</string>
-    <string name="main_major_changes_description">v6.3.0 fix1 sürümünden bu yana büyük değişiklikler oldu ve projelerinizin çalışmaya devam etmesini istiyorsanız hepsini bilmeniz çok önemli.\n\nTüm değişiklikleri istediğiniz zaman Sketchware Pro Hakkında ekranından görüntüleyebilirsiniz.</string>
+    <string name="main_major_changes_description">v6.3.0 fix1 sürümünden bu yana büyük değişiklikler oldu ve projelerinizin çalışmaya devam etmesini istiyorsanız hepsini bilmeniz çok önemli.\n\nTüm değişiklikleri istediğiniz zaman Sketchware Next Hakkında ekranından görüntüleyebilirsiniz.</string>
     <string name="main_major_changes_title">v7.0.0 sürümündeki büyük değişiklikler</string>
     <string name="main_view_changes">Değişiklikleri görüntüle</string>
     <string name="manage_app_compat_add_new_attribute">Yeni öznitelik ekle</string>
@@ -532,17 +532,17 @@
     </plurals>
     <string name="storage_auto_delete_after">Otomatik silme zamanı</string>
     <string name="storage_auto_delete_build_success">Build başarılı olduktan sonra</string>
-    <string name="storage_auto_delete_desc">Sketchware Pro geçici derleme dosyalarını ve uygulama önbelleğini otomatik olarak silin</string>
+    <string name="storage_auto_delete_desc">Sketchware Next geçici derleme dosyalarını ve uygulama önbelleğini otomatik olarak silin</string>
     <string name="storage_clean">Temizle</string>
     <string name="storage_clean_done">Depolama temizlendi</string>
-    <string name="storage_clean_message">Sketchware Pro geçici derleme dosyaları ve uygulama önbelleği silinsin mi? Bir sonraki derlemede yeniden oluşturulacak.</string>
+    <string name="storage_clean_message">Sketchware Next geçici derleme dosyaları ve uygulama önbelleği silinsin mi? Bir sonraki derlemede yeniden oluşturulacak.</string>
     <string name="storage_cleaning">Depolama temizleniyor...</string>
     <string name="storage_calculating">Hesaplanıyor…</string>
     <string name="storage_free">Boş</string>
     <string name="storage_other_used">Diğer</string>
     <string name="storage_section_auto_delete">Otomatik silme</string>
     <string name="storage_section_cache">Önbellek</string>
-    <string name="storage_sketchware_used">Sketchware Pro kullanımı</string>
+    <string name="storage_sketchware_used">Sketchware Next kullanımı</string>
     <string name="storage_sketchware_folder">.sketchware klasörü</string>
     <string name="storage_app_files">Uygulama dosyaları</string>
     <string name="storage_app_databases">Uygulama veritabanları</string>
