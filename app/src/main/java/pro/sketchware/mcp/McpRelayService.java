@@ -140,10 +140,12 @@ public final class McpRelayService extends Service {
                 McpRelayState.setStatus("Could not read the secure device key: " + e.getMessage(), false);
                 return;
             }
-            Request request = new Request.Builder()
+            Request.Builder builder = new Request.Builder()
                     .url(McpRelayPrefs.webSocketUrl(base))
-                    .header("Authorization", "Bearer " + key)
-                    .build();
+                    .header("Authorization", "Bearer " + key);
+            String legacy = McpRelayPrefs.legacyKey(this);
+            if (!legacy.isEmpty()) builder.header("X-Legacy-Key", legacy);
+            Request request = builder.build();
             McpRelayState.setStatus("Connecting to " + base.substring(base.indexOf("://") + 3) + "...", false);
             updateNotification("Connecting...");
             socket = http.newWebSocket(request, new RelayListener());
@@ -246,6 +248,7 @@ public final class McpRelayService extends Service {
         String type = msg.has("type") ? msg.get("type").getAsString() : "";
         switch (type) {
             case "hello":
+                McpRelayPrefs.dropLegacyKey(McpRelayService.this);
                 McpRelayState.log(msg.has("claimed") && msg.get("claimed").getAsBoolean()
                         ? "Relay paired with this device (first connection)"
                         : "Relay recognised this device");

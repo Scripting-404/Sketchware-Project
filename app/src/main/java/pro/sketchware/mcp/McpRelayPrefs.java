@@ -2,6 +2,10 @@ package pro.sketchware.mcp;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.provider.Settings;
+import java.nio.charset.StandardCharsets;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
 import java.net.URI;
 import java.util.Locale;
 
@@ -36,8 +40,40 @@ final class McpRelayPrefs {
         e.apply();
     }
 
-    /** Secret that identifies this installation to the Worker (first connection claims the relay). */
+    /**
+     * Permanent device identity. It comes from the phone (Settings.Secure.ANDROID_ID, which survives uninstall and
+     * reinstall of the app and only changes on a factory reset or when the app is signed with a different key) and
+     * is never sent as-is: the Worker receives an HMAC-SHA256 of it. Returns null when the phone gives no usable id.
+     */
+    static String stableKey(Context c) {
+        try {
+            String id = Settings.Secure.getString(c.getApplicationContext().getContentResolver(), Settings.Secure.ANDROID_ID);
+            if (id == null || id.length() < 8 || "9774d56d682e549c".equals(id)) return null;
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(("sketchware-mcp-relay/v1/" + id).getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            byte[] out = mac.doFinal("device-key".getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder("skdev_");
+            for (byte b : out) sb.append(String.format(Locale.ROOT, "%02x", b));
+            return sb.toString();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** The old random key from before the permanent identity existed, sent once so the Worker can migrate. */
+    static String legacyKey(Context c) {
+        if (stableKey(c) == null) return "";
+        try { return new McpTokenVault(c.getApplicationContext()).get(VAULT_KEY); } catch (Exception e) { return ""; }
+    }
+
+    static void dropLegacyKey(Context c) {
+        if (stableKey(c) != null) forgetDeviceKey(c);
+    }
+
+    /** Secret that identifies this phone to the Worker (first connection claims the relay). */
     static synchronized String deviceKey(Context c) throws Exception {
+        String stable = stableKey(c);
+        if (stable != null) return stable;
         McpTokenVault vault = new McpTokenVault(c.getApplicationContext());
         String key = vault.get(VAULT_KEY);
         if (key.isEmpty()) {

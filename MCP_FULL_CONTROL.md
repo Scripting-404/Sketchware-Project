@@ -36,3 +36,12 @@ Build & log   : build_project, get_build_status, cancel_build, get_compile_log, 
 - Android 10+ bisa memblokir pembukaan layar dari latar belakang; build_project tetap jalan setelah Sketchware dibuka sekali.
 - Install APK tetap butuh satu ketukan konfirmasi dari Android.
 - Belum ada: Event manager global, import/export proyek, dan font (hanya daftar).
+
+## Identitas perangkat permanen (relay v1.2.0)
+- Aplikasi tidak lagi memakai kunci acak yang hilang saat uninstall. Kuncinya diturunkan dari ANDROID_ID perangkat
+  (HMAC-SHA256, ANDROID_ID tidak pernah dikirim mentah), jadi install ulang APK tetap dikenali worker.
+- Berubah hanya jika HP di-factory reset, atau APK ditandatangani dengan kunci (keystore) yang berbeda.
+- Migrasi otomatis: instalasi lama mengirim kunci lamanya sekali (header X-Legacy-Key), worker memindahkannya ke identitas baru.
+- URUTAN: 1) bash deploy_relay.sh  2) pasang APK baru (timpa, jangan uninstall dulu).
+- Jika sudah terlanjur uninstall sebelum update: worker menolak (403). Deploy ulang dengan nama worker baru, atau hapus data
+  Durable Object di dashboard Cloudflare, lalu sambungkan lagi.

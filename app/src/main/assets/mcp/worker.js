@@ -7,7 +7,7 @@
 //
 // Requirements: a Durable Object binding named HUB -> class Hub (see wrangler.toml).
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const SERVER_NAME = "sketchware-pro-relay";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const ACCESS_TTL = 30 * 24 * 3600;
@@ -233,9 +233,19 @@ export class Hub {
     const key = bearerFrom(request);
     if (!key || key.length < 32) return new Response("Unauthorized", { status: 401 });
     const hash = await sha256hex(key);
-    const stored = await this.state.storage.get("device");
+    let stored = await this.state.storage.get("device");
+    // Migration: an app that used to identify itself with a random key can prove it owns this relay by sending
+    // that old key once, and the relay then switches to the permanent device identity.
+    let rebound = false;
     if (stored && !safeEqual(stored, hash)) {
-      return new Response("This relay is already paired with another device.", { status: 403 });
+      const legacy = (request.headers.get("X-Legacy-Key") || "").trim();
+      if (legacy.length >= 32 && legacy.length <= 200 && safeEqual(stored, await sha256hex(legacy))) {
+        await this.state.storage.put("device", hash);
+        stored = hash;
+        rebound = true;
+      } else {
+        return new Response("This relay is already paired with another device.", { status: 403 });
+      }
     }
     let claimed = false;
     if (!stored) {
@@ -249,8 +259,8 @@ export class Hub {
     const [client, server] = Object.values(pair);
     this.state.acceptWebSocket(server, ["app"]);
     await this.state.storage.put("online_since", Date.now());
-    await this.log(claimed ? "app paired (first connection)" : "app connected");
-    server.send(JSON.stringify({ type: "hello", version: VERSION, claimed }));
+    await this.log(claimed ? "app paired (first connection)" : rebound ? "app switched to its permanent device identity" : "app connected");
+    server.send(JSON.stringify({ type: "hello", version: VERSION, claimed, rebound }));
     return new Response(null, { status: 101, webSocket: client });
   }
 
