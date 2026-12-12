@@ -101,6 +101,12 @@
             android:theme="@style/Theme.SketchwarePro.SmallToolbar"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name="pro.sketchware.mcp.McpDeployActivity"
+            android:exported="false"
+            android:label="Deploy relay Worker"
+            android:theme="@style/Theme.SketchwarePro.SmallToolbar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name="pro.sketchware.mcp.McpWorkerCodeActivity"
             android:exported="false"
             android:label="MCP Worker code"

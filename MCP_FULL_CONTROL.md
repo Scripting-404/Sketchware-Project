@@ -45,3 +45,15 @@ Build & log   : build_project, get_build_status, cancel_build, get_compile_log, 
 - URUTAN: 1) bash deploy_relay.sh  2) pasang APK baru (timpa, jangan uninstall dulu).
 - Jika sudah terlanjur uninstall sebelum update: worker menolak (403). Deploy ulang dengan nama worker baru, atau hapus data
   Durable Object di dashboard Cloudflare, lalu sambungkan lagi.
+
+## Deploy langsung dari aplikasi (tanpa Termux)
+Layar MCP Relay > "DEPLOY / UPDATE WORKER FROM THIS PHONE" (juga ada di layar "Setup guide & worker code").
+Formulir:
+- Jenis      : Update Worker yang sudah ada (isi alamat workers.dev-nya) atau Worker baru (isi nama).
+- Sumber kode: kode dari aplikasi (versi bawaan atau salinan yang Anda edit & SAVE) atau dari website (URL file worker.js; link
+               github.com/.../blob/... otomatis diubah ke raw).
+- Cloudflare : API token (template "Edit Cloudflare Workers") + Account ID. Token boleh disimpan terenkripsi (opsional).
+Sebelum upload ada konfirmasi berisi nama Worker, ukuran, versi, dan SHA-256 kode. Update menolak jika Worker tidak ada,
+Worker baru menolak jika namanya sudah dipakai (tidak menimpa tanpa sengaja). Setelah sukses, alamat Worker otomatis tersimpan
+di aplikasi dan tombol CONNECT NOW tersedia.
+Catatan keamanan: Worker meneruskan perintah AI ke HP Anda, jadi hanya upload kode dari sumber yang Anda percaya.

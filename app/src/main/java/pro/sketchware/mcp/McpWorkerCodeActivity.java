@@ -28,13 +28,14 @@ public final class McpWorkerCodeActivity extends AppCompatActivity {
             "SETUP (about 5 minutes)\n"
             + "1. Create a free Cloudflare account at cloudflare.com.\n"
             + "2. Deploy this Worker. It uses a Durable Object, which the free plan supports.\n"
-            + "   A) From your phone with GitHub Actions: keep worker.js and wrangler.toml in app/src/main/assets/mcp/ of your repository and deploy_relay.yml in .github/workflows/. In Cloudflare create an API token from the \"Edit Cloudflare Workers\" template and note your Account ID. In GitHub add repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then open Actions > Deploy MCP relay > Run workflow.\n"
-            + "   B) From a computer: save worker.js and wrangler.toml in one folder and run: npx wrangler deploy\n"
+            + "   A) Directly from this app (easiest, no Termux, no GitHub): tap DEPLOY FROM THIS PHONE below, enter your Cloudflare API token and Account ID, choose Update (from the Worker address) or New (a name), pick where the code comes from (this app or a website URL) and upload.\n"
+            + "   B) From your phone with GitHub Actions: keep worker.js and wrangler.toml in app/src/main/assets/mcp/ of your repository and deploy_relay.yml in .github/workflows/. In Cloudflare create an API token from the \"Edit Cloudflare Workers\" template and note your Account ID. In GitHub add repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then open Actions > Deploy MCP relay > Run workflow.\n"
+            + "   C) From a computer: save worker.js and wrangler.toml in one folder and run: npx wrangler deploy\n"
             + "3. Copy the Worker address (https://sketchware-mcp.<your-subdomain>.workers.dev) into MCP Client > Cloud relay and tap Save & Connect.\n"
             + "4. Tap Generate pairing code. In your AI app add a custom connector with the connector URL, and enter the code on the sign-in page.\n"
             + "5. Open the Worker address in a browser to watch live activity. It is blank while the app is offline.\n\n"
             + "Changes (create, delete, write) ask for approval on the phone unless Full Control is on.\n"
-            + "If you edit the code below, deploy your edited copy yourself; the app never uploads it for you. To reset a Worker that is paired with a lost device, delete it in Cloudflare and deploy again.";
+            + "If you edit the code below, tap SAVE and then DEPLOY FROM THIS PHONE: your customized copy is what gets uploaded. To reset a Worker that is paired with a lost device, delete it in Cloudflare and deploy again.";
 
     private final Map<String, String> drafts = new HashMap<>();
     private String current = FILES[0];
@@ -46,6 +47,9 @@ public final class McpWorkerCodeActivity extends AppCompatActivity {
         LinearLayout content = McpUi.screen(this, "Worker code & setup");
         TextView guide = McpUi.text(this, content, GUIDE, 13);
         guide.setTextIsSelectable(true);
+
+        Button deploy = McpUi.button(this, content, "DEPLOY FROM THIS PHONE (NO TERMUX)");
+        deploy.setOnClickListener(v -> startActivity(new android.content.Intent(this, McpDeployActivity.class)));
 
         McpUi.label(this, content, "FILES");
         LinearLayout tabs = McpUi.row(this, content);

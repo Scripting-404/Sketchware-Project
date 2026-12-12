@@ -94,6 +94,8 @@ public final class McpRelayActivity extends AppCompatActivity {
         statusView.setTextIsSelectable(true);
         Button guide = McpUi.button(this, content, "SETUP GUIDE & WORKER CODE");
         guide.setOnClickListener(v -> startActivity(new Intent(this, McpWorkerCodeActivity.class)));
+        Button deployBtn = McpUi.button(this, content, "DEPLOY / UPDATE WORKER FROM THIS PHONE");
+        deployBtn.setOnClickListener(v -> startActivity(new Intent(this, McpDeployActivity.class)));
 
         McpUi.label(this, content, "ADD A CONNECTOR");
         Button gen = McpUi.button(this, content, "GENERATE PAIRING CODE");
